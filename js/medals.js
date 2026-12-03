@@ -6,13 +6,23 @@
    При готовности замените демонстрационные записи реальными.
    Не меняйте id существующей записи, если хотите сохранить её прогресс. */
 window.GIFT_CONFIG = {
-  demoMode: true, // перед публикацией подарка установите false
+  demoMode: false, // показываем только готовые поздравления
   collectionId: 'birthday-medals-v1', // измените для новой независимой коллекции
   year: 2026
 };
 window.MEDALS = [
+  {
+    id: "medal1",
+    title: "За умение заряжать энергией!",
+    material: "Розовая эмаль · переливающаяся молния",
+    image: "./assets/medals/medal1.png",
+    author: "Юля Ящук",
+    authorFrom: "Юли Ящук",
+    message: "Ирина, вручаю Вам медаль, за талант зажигать идеями.\n\nВаша энергия, стратегическое мышление и умение видеть перспективу даже в сложных задачах по-настоящему вдохновляют команду.\n\nБлагодаря Вам мы не просто выполняем работу, а учимся мыслить масштабно и не бояться новых вызовов.\n\nСпасибо за ту мотивацию, которую Вы даете нам каждый день.\nСпасибо за вдохновение и поддержку!",
+    photo: "",
+    whiteBackground: true,
+  },
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
-  { id: 'energy', title: 'За энергию, которой хочется заряжаться', material: 'Серебро · зелёная лента', image: './assets/medals/energy.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
   { id: 'humor', title: 'За чувство юмора', material: 'Серебро · охристая лента', image: './assets/medals/humor.svg', author: '', message: '', photo: '' },

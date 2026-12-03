@@ -46,6 +46,7 @@
     medals.forEach((m, i) => {
       const btn = element('button', 'medal-card'); btn.type = 'button';
       const art = element('div','card-art');
+      if (m.whiteBackground) art.classList.add('white-medal-art');
       const img = element('img','card-image'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 400; img.height = 530; setImage(img,m.image);
       const index = element('span','card-index', '№ ' + num(i+1));
       const status = element('span','card-status','Новая');
@@ -53,7 +54,7 @@
       const copy = element('div','card-copy');
       const title = element('h3','card-title',m.title);
       const meta = element('div','card-meta');
-      const label = element('span','',m.author ? 'От ' + m.author : 'Открыть поздравление');
+      const label = element('span','',m.author ? (m.authorFrom ? 'От ' + m.authorFrom : m.author) : 'Открыть поздравление');
       const arrow = element('span','card-arrow','↗'); arrow.setAttribute('aria-hidden','true');
       meta.append(label,arrow); copy.append(title,meta); btn.append(art,copy);
       btn.addEventListener('click', () => openMedal(i));
@@ -108,7 +109,7 @@
     if (m.photo && m.author) { photo.onload = () => {photo.hidden = false;}; photo.onerror = () => {photo.hidden = true;}; photo.src = m.photo; }
     if (!opened.has(m.id)) { opened.add(m.id); save(); }
     update(); updateNav();
-    const art = dialog.querySelector('.dialog-art'); art.classList.remove('reveal');
+    const art = dialog.querySelector('.dialog-art'); art.classList.toggle('white-medal-art', Boolean(m.whiteBackground)); art.classList.remove('reveal');
     if (!motion.matches) { void art.offsetWidth; art.classList.add('reveal'); }
     dialog.scrollTop = 0;
     $('dialog-close').focus({preventScroll:true});
