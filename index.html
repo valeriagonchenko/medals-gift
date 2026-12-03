@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf9f3">
+  <meta name="description" content="Медали, которые не выдают на финише. Персональная коллекция наград от команды.">
+  <title>Медали, которые не выдают на финише</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script defer src="./js/medals.js"></script>
+  <script defer src="./js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#collection">К коллекции</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#top" aria-label="К началу страницы"><span class="mark" aria-hidden="true">✳</span><span>НЕ ТОЛЬКО<br>КИЛОМЕТРЫ.</span></a>
+    <div class="header-edition">Личная коллекция <span> / </span> Издание 01</div>
+    <a class="header-link" href="#collection">Экспозиция <span aria-hidden="true">↘</span></a>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="rule"></span> Подарок от команды <span class="eyebrow-separator">/</span> 01</p>
+        <h1 id="hero-title">Не все победы<br class="desktop-break"> измеряются <em>километрами.</em></h1>
+        <div class="hero-description"><p>За каждый марафон, за каждую преодолённую дистанцию и пересечённую финишную черту ты получаешь заслуженную медаль.</p><p>Но есть достижения, которые невозможно измерить секундомером. И качества, за которые не награждают на пьедестале.</p><p class="hero-last">Сегодня мы хотим вручить тебе именно такие медали.</p></div>
+        <a class="primary-button" href="#collection">Открыть коллекцию <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-grid"></div>
+        <div class="art-label"><span>OBJECT No. 00</span><span>THE OTHER FINISH LINE</span></div>
+        <img class="hero-medal" src="./assets/medals/cover.svg" alt="" width="400" height="530" fetchpriority="high">
+        <div class="art-footer"><span>01 — ∞</span><span>Медали, которые<br>не выдают на финише</span></div>
+      </div>
+    </section>
+    <div class="transition-band"><div class="wrap band-inner"><span>НЕИЗМЕРИМОЕ</span><span aria-hidden="true">✳</span><span>НЕЗАБЫВАЕМОЕ</span><span aria-hidden="true">✳</span><span>НЕПОВТОРИМОЕ</span></div></div>
+    <section id="collection" class="collection wrap" aria-labelledby="collection-title">
+      <div class="collection-heading"><div><p class="eyebrow"><span class="rule"></span> Экспозиция <span class="eyebrow-separator">/</span> 02</p><h2 id="collection-title">Коллекция <em>побед.</em></h2><p class="section-intro">У каждой награды — своя история. Открой медаль, чтобы узнать, за что её вручили именно тебе.</p></div><div class="progress-panel"><p class="progress-label">Открыто наград</p><div class="progress-number"><span id="opened-count">00</span><span class="progress-total"> / <span id="total-count">00</span></span></div><progress id="collection-progress" value="0" max="1" aria-label="Прогресс просмотра"></progress><p id="progress-message" class="progress-message" aria-live="polite">Твоя коллекция ждёт.</p></div></div>
+      <div class="collection-toolbar"><div class="toolbar-label"><span class="tiny-dot"></span><span id="catalog-label">Все награды</span></div><button type="button" class="text-button" id="next-unread">Открыть следующую <span aria-hidden="true">→</span></button></div>
+      <div id="demo-notice" class="demo-notice" hidden>Режим наполнения: названия и иллюстрации демонстрационные. Поздравления ещё не добавлены.</div>
+      <div id="medal-grid" class="medal-grid"></div>
+      <noscript><p>Для просмотра интерактивной коллекции необходимо включить JavaScript.</p></noscript>
+      <div class="collection-bottom"><p>У каждой победы есть история. У каждой истории — человек.</p><button type="button" id="reset-progress" class="text-button reset-button">Сбросить прогресс</button></div>
+    </section>
+    <section id="finale" class="finale" aria-labelledby="finale-title" hidden>
+      <div class="wrap finale-inner"><div class="finale-symbol" aria-hidden="true">✳</div><p class="eyebrow">Последняя страница <span>/</span> 03</p><h2 id="finale-title" tabindex="-1">Самые важные победы<br>не всегда случаются <em>на финише.</em></h2><p>Иногда они происходят каждый день — в людях, которых ты вдохновляешь, в решениях, которые принимаешь, и в следе, который оставляешь в жизни окружающих.</p><p>Пусть впереди будет ещё много дистанций, новых маршрутов, красивых побед и моментов, которыми захочется гордиться.</p><p class="birthday">С днём рождения!</p><p class="signature">Твоя команда.</p><a class="text-button" href="#collection">Вернуться к коллекции ↑</a></div>
+    </section>
+    <section id="finale-locked" class="finale-locked wrap"><span aria-hidden="true">✳</span><p>Последняя страница откроется, когда ты соберёшь всю коллекцию.</p><span class="locked-index">03 / ∞</span></section>
+  </main>
+  <footer class="footer wrap"><span>С теплом. От команды.</span><span>Не только километры. © <span id="footer-year">2026</span></span><a href="#top">Наверх ↑</a></footer>
+  <dialog id="medal-dialog" class="medal-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-top"><p id="dialog-index" class="eyebrow">Награда / 01</p><button type="button" id="dialog-close" class="close-button" aria-label="Закрыть карточку" autofocus>×</button></div>
+      <div class="dialog-layout"><div class="dialog-art"><div class="dialog-orbit"></div><img id="dialog-image" alt="" width="400" height="530"><span id="dialog-material" class="art-material"></span></div><div class="dialog-copy"><p class="eyebrow">Персональная награда</p><h2 id="dialog-title"></h2><div id="dialog-message" class="dialog-message"></div><div id="dialog-author" class="dialog-author" hidden><img id="dialog-photo" alt="" width="54" height="54" hidden><div><span class="author-label">С теплом,</span><strong id="dialog-name"></strong></div></div><p id="dialog-placeholder" class="dialog-placeholder" hidden>Здесь появится настоящее поздравление сотрудника. Это демонстрационная карточка.</p></div></div>
+      <div class="dialog-nav"><button id="prev-medal" class="text-button" type="button">← Предыдущая</button><span id="dialog-position" aria-live="polite"></span><button id="next-medal" class="text-button" type="button">Следующая →</button><button id="finish-collection" class="primary-button" type="button" hidden>К поздравлению ↘</button></div>
+    </div>
+  </dialog>
+  <dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-title"><div class="reset-inner"><h2 id="reset-title">Начать сначала?</h2><p>Все медали снова будут отмечены как непрочитанные. Поздравления останутся на месте.</p><div class="reset-actions"><button type="button" class="text-button" id="cancel-reset" autofocus>Отмена</button><button type="button" class="primary-button" id="confirm-reset">Сбросить</button></div></div></dialog>
+</body>
+</html>
