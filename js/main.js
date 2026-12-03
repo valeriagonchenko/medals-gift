@@ -53,7 +53,7 @@
       const copy = element('div','card-copy');
       const title = element('h3','card-title',m.title);
       const meta = element('div','card-meta');
-      const label = element('span','',m.author ? 'От: ' + m.author : 'Персональная награда');
+      const label = element('span','',m.author ? 'От ' + m.author : 'Открыть поздравление');
       const arrow = element('span','card-arrow','↗'); arrow.setAttribute('aria-hidden','true');
       meta.append(label,arrow); copy.append(title,meta); btn.append(art,copy);
       btn.addEventListener('click', () => openMedal(i));
@@ -67,10 +67,10 @@
     $('total-count').textContent = num(total);
     $('collection-progress').max = total || 1;
     $('collection-progress').value = count;
-    $('progress-message').textContent = (!persistent ? 'Прогресс хранится только в этом сеансе. ' : '') + (complete ? 'Вся коллекция открыта.' : total ? `Осталось открыть: ${total-count}.` : 'Коллекция готовится.');
-    $('catalog-label').textContent = `Все награды / ${num(total)}`;
+    $('progress-message').textContent = (!persistent ? 'Прогресс хранится только в этом сеансе. ' : '') + (complete ? 'Все наши поздравления открыты!'  : total ? `Ещё ${total-count} медалей ждут тебя.` : 'Коллекция готовится.');
+    $('catalog-label').textContent = `Твоя коллекция · ${total}`;
     $('next-unread').disabled = !total;
-    $('next-unread').textContent = complete ? 'К финальному поздравлению ↘' : 'Открыть следующую →';
+    $('next-unread').textContent = complete ? 'Ещё немного тёплых слов ↘' : 'Открыть следующую →';
     $('reset-progress').disabled = count === 0;
     $('finale').hidden = !complete;
     $('finale-locked').hidden = complete || !total;
@@ -94,7 +94,7 @@
     if (!dialog.open) { returnFocus = document.activeElement; dialog.showModal(); document.body.classList.add('modal-open'); }
     active = i;
     const m = medals[i];
-    $('dialog-index').textContent = 'Награда / ' + num(i+1);
+    $('dialog-index').textContent = 'Медаль № ' + num(i+1);
     $('dialog-title').textContent = m.title;
     $('dialog-material').textContent = m.material || '';
     setImage($('dialog-image'), m.image); $('dialog-image').alt = 'Медаль: ' + m.title;
