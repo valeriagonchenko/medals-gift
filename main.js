@@ -1,0 +1,142 @@
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const config = window.GIFT_CONFIG || {};
+  const demo = config.demoMode === true;
+  const ids = new Set();
+  const medals = (Array.isArray(window.MEDALS) ? window.MEDALS : []).filter(m => {
+    if (!m || typeof m.id !== 'string' || !m.id.trim() || ids.has(m.id) || !m.title) return false;
+    ids.add(m.id);
+    return demo || (String(m.author || '').trim() && String(m.message || '').trim());
+  });
+  const validIds = new Set(medals.map(m => m.id));
+  const storageKey = 'medal-gift:' + (config.collectionId || 'default') + (demo ? ':demo' : ':live');
+  const opened = new Set();
+  let persistent = true;
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (Array.isArray(saved)) saved.forEach(id => { if (validIds.has(id)) opened.add(id); });
+  } catch (_) { persistent = false; }
+  const grid = $('medal-grid'), dialog = $('medal-dialog'), resetDialog = $('reset-dialog');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const buttons = new Map();
+  let active = -1, returnFocus = null;
+  const num = n => String(n).padStart(2, '0');
+  const element = (tag, cls, value) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (value !== undefined) node.textContent = value;
+    return node;
+  };
+  const fallback = './assets/medals/cover.svg';
+  function setImage(img, path) {
+    img.onerror = () => { img.onerror = null; img.src = fallback; };
+    img.src = path || fallback;
+  }
+  function save() {
+    try { localStorage.setItem(storageKey, JSON.stringify([...opened])); persistent = true; }
+    catch (_) { persistent = false; }
+  }
+  function renderCards() {
+    if (!medals.length) {
+      grid.append(element('p', 'empty-state', 'Коллекция ещё наполняется. Здесь появятся персональные награды.'));
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    medals.forEach((m, i) => {
+      const btn = element('button', 'medal-card'); btn.type = 'button';
+      const art = element('div','card-art');
+      const img = element('img','card-image'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 400; img.height = 530; setImage(img,m.image);
+      const index = element('span','card-index', '№ ' + num(i+1));
+      const status = element('span','card-status','Новая');
+      art.append(img,index,status);
+      const copy = element('div','card-copy');
+      const title = element('h3','card-title',m.title);
+      const meta = element('div','card-meta');
+      const label = element('span','',m.author ? 'От: ' + m.author : 'Персональная награда');
+      const arrow = element('span','card-arrow','↗'); arrow.setAttribute('aria-hidden','true');
+      meta.append(label,arrow); copy.append(title,meta); btn.append(art,copy);
+      btn.addEventListener('click', () => openMedal(i));
+      buttons.set(m.id,{btn,status}); frag.append(btn);
+    });
+    grid.append(frag);
+  }
+  function update() {
+    const count = opened.size, total = medals.length, complete = total > 0 && count === total;
+    $('opened-count').textContent = num(count);
+    $('total-count').textContent = num(total);
+    $('collection-progress').max = total || 1;
+    $('collection-progress').value = count;
+    $('progress-message').textContent = (!persistent ? 'Прогресс хранится только в этом сеансе. ' : '') + (complete ? 'Вся коллекция открыта.' : total ? `Осталось открыть: ${total-count}.` : 'Коллекция готовится.');
+    $('catalog-label').textContent = `Все награды / ${num(total)}`;
+    $('next-unread').disabled = !total;
+    $('next-unread').textContent = complete ? 'К финальному поздравлению ↘' : 'Открыть следующую →';
+    $('reset-progress').disabled = count === 0;
+    $('finale').hidden = !complete;
+    $('finale-locked').hidden = complete || !total;
+    medals.forEach(m => {
+      const entry = buttons.get(m.id); if (!entry) return;
+      const read = opened.has(m.id);
+      entry.btn.classList.toggle('is-opened', read);
+      entry.status.textContent = read ? '✓ Открыта' : 'Новая';
+      entry.btn.setAttribute('aria-label',m.title + (read ? ', уже открыта' : ', новая'));
+    });
+    if (dialog.open && active >= 0) updateNav();
+  }
+  function updateNav() {
+    $('prev-medal').disabled = active <= 0;
+    $('next-medal').disabled = active >= medals.length-1;
+    $('dialog-position').textContent = num(active+1) + ' / ' + num(medals.length);
+    $('finish-collection').hidden = !(medals.length && opened.size === medals.length);
+  }
+  function openMedal(i) {
+    if (i < 0 || i >= medals.length) return;
+    if (!dialog.open) { returnFocus = document.activeElement; dialog.showModal(); document.body.classList.add('modal-open'); }
+    active = i;
+    const m = medals[i];
+    $('dialog-index').textContent = 'Награда / ' + num(i+1);
+    $('dialog-title').textContent = m.title;
+    $('dialog-material').textContent = m.material || '';
+    setImage($('dialog-image'), m.image); $('dialog-image').alt = 'Медаль: ' + m.title;
+    const msg = $('dialog-message'); msg.replaceChildren();
+    const message = String(m.message || '').trim();
+    if (message) message.split(/\n\s*\n/).forEach(p => msg.append(element('p','',p)));
+    $('dialog-placeholder').hidden = Boolean(message);
+    $('dialog-author').hidden = !m.author;
+    $('dialog-name').textContent = m.author || '';
+    const photo = $('dialog-photo'); photo.hidden = true; photo.removeAttribute('src'); photo.alt = m.author ? 'Фото: ' + m.author : '';
+    if (m.photo && m.author) { photo.onload = () => {photo.hidden = false;}; photo.onerror = () => {photo.hidden = true;}; photo.src = m.photo; }
+    if (!opened.has(m.id)) { opened.add(m.id); save(); }
+    update(); updateNav();
+    const art = dialog.querySelector('.dialog-art'); art.classList.remove('reveal');
+    if (!motion.matches) { void art.offsetWidth; art.classList.add('reveal'); }
+    dialog.scrollTop = 0;
+    $('dialog-close').focus({preventScroll:true});
+  }
+  function goFinale() {
+    if ($('finale').hidden) return;
+    if (dialog.open) { returnFocus = null; dialog.close(); }
+    $('finale-title').focus({preventScroll:true});
+    $('finale').scrollIntoView({behavior:motion.matches?'auto':'smooth',block:'start'});
+  }
+  function onClose(d) { d.addEventListener('click', e => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } }); }
+  onClose(dialog); onClose(resetDialog);
+  dialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); if (returnFocus && returnFocus.isConnected) returnFocus.focus({preventScroll:true}); returnFocus = null; });
+  $('dialog-close').addEventListener('click', () => dialog.close());
+  $('prev-medal').addEventListener('click', () => openMedal(active-1));
+  $('next-medal').addEventListener('click', () => openMedal(active+1));
+  $('finish-collection').addEventListener('click',goFinale);
+  dialog.addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; if (e.key === 'ArrowLeft' && active > 0) {e.preventDefault();openMedal(active-1);} if (e.key === 'ArrowRight' && active < medals.length-1) {e.preventDefault();openMedal(active+1);} });
+  $('next-unread').addEventListener('click', () => { const i = medals.findIndex(m => !opened.has(m.id)); if (i >= 0) openMedal(i); else goFinale(); });
+  $('reset-progress').addEventListener('click', () => { resetDialog.showModal(); document.body.classList.add('modal-open'); });
+  resetDialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); if ($('reset-progress').disabled) $('next-unread').focus({preventScroll:true}); else $('reset-progress').focus({preventScroll:true}); });
+  $('cancel-reset').addEventListener('click', () => resetDialog.close());
+  $('confirm-reset').addEventListener('click', () => { opened.clear(); save(); update(); resetDialog.close(); });
+  $('demo-notice').hidden = !demo;
+  $('footer-year').textContent = config.year || new Date().getFullYear();
+  renderCards(); update();
+  if ('IntersectionObserver' in window && !motion.matches) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);} }),{threshold:.1});
+    grid.querySelectorAll('.medal-card').forEach(card => {card.classList.add('js-reveal');observer.observe(card);card.addEventListener('focus',()=>card.classList.add('visible'));});
+  }
+})();
