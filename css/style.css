@@ -67,3 +67,11 @@ body{background:#fff;color:var(--ink)}
 @media(max-width:760px){.site-header{height:68px}.wordmark{font-size:22px}.hero{grid-template-columns:1fr;padding:24px 20px 20px;gap:24px;border-radius:24px}.hero h1{font-size:clamp(42px,9vw,68px);letter-spacing:-.065em}.hero-art{height:clamp(320px,88vw,500px);border-radius:18px}.hero-description{font-size:15px}.hero .primary-button{font-size:14px;padding-inline:16px}.band-inner{gap:6px;padding:15px 10px;font-size:17px}.collection{padding-block:42px 28px}.medal-grid{gap:12px}.medal-card{border-radius:16px}.card-copy{padding:13px 10px;min-height:115px}.card-title{font-size:clamp(17px,4.1vw,24px)}.card-status{font-size:9px}.progress-panel{padding:16px}.finale{padding-block:50px}.gift-note{font-size:19px}}
 @media(max-width:360px){.hero{padding:20px 14px 14px}.hero h1{font-size:39px}.hero .primary-button{font-size:12px}.card-title{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.js-reveal{opacity:1;transform:none}}
+
+/* Медали с белым фоном: сохраняем исходный рендер без рамки изображения. */
+.medal-card .card-art.white-medal-art, .dialog-art.white-medal-art { background: #fff; }
+.white-medal-art::before, .white-medal-art .dialog-orbit { display:none; }
+.white-medal-art .card-image, .white-medal-art #dialog-image { width: 90%; height: 90%; object-fit: contain; filter:none; }
+.medal-card:hover .white-medal-art .card-image { transform:scale(1.025); }
+.dialog-art.white-medal-art #dialog-image { max-height:calc(100% - 48px); }
+@media (prefers-reduced-motion: reduce) { .medal-card:hover .white-medal-art .card-image { transform:none; } }
