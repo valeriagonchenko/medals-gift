@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#91baff"/><stop offset=".58" stop-color="#d2b9fa"/><stop offset="1" stop-color="#ffc3df"/></linearGradient></defs>
+<rect width="900" height="620" fill="url(#sky)"/><circle cx="741" cy="105" r="68" fill="#ffe482"/><g fill="#fff" opacity=".85"><path d="M50 120Q65 91 99 102Q114 72 145 94Q178 92 183 120Z"/><path d="M530 72Q543 46 572 57Q595 27 622 56Q653 54 664 72Z"/><path d="M745 218Q760 193 790 205Q811 173 844 202Q870 201 880 218Z"/></g>
+<path d="M0 380L150 188 260 326 371 220 510 370 653 179 900 371V620H0Z" fill="#a0b8fd"/><path d="M150 188l-64 82 50-20 14 20 27-15 37 18zM653 179l-62 83 47-18 19 22 24-17 37 24z" fill="#f8f7ff"/><path d="M0 416Q180 313 360 415T900 355V620H0Z" fill="#7f9cf5"/><path d="M0 489Q210 370 415 465T900 426V620H0Z" fill="#a7d96b"/><path d="M0 550Q190 453 420 548T900 495V620H0Z" fill="#7db94e"/>
+<path d="M-25 621C62 529 179 552 280 573S452 565 487 513 416 468 536 447 737 494 920 382" fill="none" stroke="#f887ad" stroke-width="35"/><path d="M-25 621C62 529 179 552 280 573S452 565 487 513 416 468 536 447 737 494 920 382" fill="none" stroke="#fff4e8" stroke-width="2.5" stroke-dasharray="13 12"/>
+<g transform="translate(64 422)"><path d="M0 85V0" stroke="#6577ba" stroke-width="7"/><path d="M0 0L32 15 0 30Z" fill="#ffda67"/></g><g transform="translate(817 350)"><path d="M0 82V0" stroke="#6577ba" stroke-width="7"/><path d="M0 0L39 17 0 34Z" fill="#ffda67"/></g>
+<g fill="#fff4b8"><path d="M210 93l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M684 280l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
+</svg>
