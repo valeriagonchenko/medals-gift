@@ -44,6 +44,17 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal4",
+    title: "Марафонец корпоративного духа",
+    material: "",
+    image: "./assets/medals/medal4.png",
+    author: "Наталья Курьянович",
+    authorFrom: "Натальи Курьянович",
+    message: "Ирина - вы тот самый человек, который сочетает в себе чёткость и строгость с потрясающим чувством юмора, а ваша любовь к бегу заряжает энергией всех вокруг.\n\nЖелаю вам лёгких дистанций, ярких финишей, много путешествий и классных событий. Пусть каждый день приносит радость, а рядом всегда будут те, кто ценит и поддерживает вас так же, как вы поддерживаете других!\n\nСчастья, здоровья и новых побед! 🏅",
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
