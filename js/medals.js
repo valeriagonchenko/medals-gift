@@ -165,6 +165,17 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal15",
+    title: "За вовлеченность",
+    material: "",
+    image: "./assets/medals/medal15.png",
+    author: "Юлия Вергейчик",
+    authorFrom: "Юлии Вергейчик",
+    message: "Ира, ты человек, для которого слово „невозможно“ — лишь повод найти решение. Пусть эта медаль напоминает о том, как много тебе уже по силам, и вдохновляет на новые смелые проекты. Поздравляю тебя с твоим личным праздником и желаю, чтоб ты получала удовольствие от всего, что ты задумала и делаешь!! будь счастлива каждый день!",
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
