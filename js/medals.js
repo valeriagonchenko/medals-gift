@@ -267,6 +267,23 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal23",
+    title: "За силу характера",
+    material: "",
+    image: "./assets/medals/medal23.png",
+    author: "Елена Самкович",
+    authorFrom: "Елены Самкович",
+    message: `Ира, с твоим днём!
+
+Ты редкий пример человека, в котором идеально сошлись сила воли, острый ум и железный характер. Ты не ждешь удачного момента — ты создаешь его сама, берешь любую высоту и решаешь задачи.
+
+Пусть твоя внутренняя батарейка никогда не садится, идеи бьют точно в цель, а любая дистанция — будь то в спорте, работе или жизни — покоряется красиво и с удовольствием!)
+
+Здоровья!!! Драйва!!! И Новых Громких Побед!!!`,
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
