@@ -132,6 +132,17 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal12",
+    title: "За целеустремленность",
+    material: "",
+    image: "./assets/medals/medal12.png",
+    author: "Юлия Брановицкая ",
+    authorFrom: "Юлии Брановицкой",
+    message: "Твоя целеустремленность и желание постоянно расти — отличный пример для всей команды. Пусть любая цель, которую ты ставишь перед собой, обязательно достигается, а движение вперед приносит драйв, радость и отличные результаты. Желаю неиссякаемого вдохновения, удачи во всех начинаниях и счастья в каждом дне!",
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
