@@ -55,6 +55,17 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal5",
+    title: "За скорость мысли и грацию решений",
+    material: "",
+    image: "./assets/medals/medal5.png",
+    author: "Татьяна Правильева",
+    authorFrom: "Татьяны Правильевой",
+    message: "Ирина, восхищаюсь Вашей способностью молниеносно принимать сложные решения, держать высокую планку и при этом оставаться невероятно чутким, вовлеченным человеком, которому по-настоящему важны люди.\nОтдельное спасибо за то, что заряжаете своей энергией и правильным ритмом — и в работе, и в отношении.\nПусть в вашем графике всегда находится время на утренние пробежки, любые вопросы решаются на одном дыхании, а каждый день приносит повод для улыбки.\nЗдоровья, гармонии и новых красивых побед!",
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
