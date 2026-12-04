@@ -102,3 +102,35 @@ body.collection-complete {padding-bottom:76px}
  .finale-float {left:12px;right:12px;max-width:none;bottom:max(12px,env(safe-area-inset-bottom))}
  .finale-float .finale-cta {width:100%}
 }
+
+
+/* Merida birthday edition: real medals and soft festive motion */
+.hero-art .medal-collage {inset:1% 1% 18%;overflow:visible;isolation:isolate}
+.hero-art .hero-award {position:absolute;object-fit:contain;max-width:none;filter:drop-shadow(0 9px 6px #304c8c35);transform-origin:50% 13%;animation:merida-award-arrival .85s cubic-bezier(.2,.8,.3,1) both,merida-award-float 4.8s ease-in-out 1s 3;}
+.hero-art .side-left {width:47%;height:84%;left:0%;top:3%;z-index:1;--angle:-13deg;transform:rotate(var(--angle));animation-delay:.12s,1.12s}
+.hero-art .side-right {width:47%;height:84%;right:0%;top:4%;z-index:1;--angle:12deg;transform:rotate(var(--angle));animation-delay:.24s,1.24s}
+.hero-art .hero-medal {width:61%;height:100%;left:19.5%;top:0%;z-index:3;--angle:0deg;transform:rotate(var(--angle));animation-delay:.36s,1.36s}
+.hero-art .hero-blend-fallback {mix-blend-mode:multiply;filter:none}
+.hero-spark {animation:merida-twinkle 2.6s ease-in-out 4;pointer-events:none}
+.spark-two {animation-delay:.5s}.spark-three {animation-delay:1s}
+.gift-note {animation:merida-note .65s .65s cubic-bezier(.2,.8,.3,1.25) both}
+.hero-copy {animation:merida-copy .65s ease-out both}
+.medal-card .card-status {transition:background .25s,color .25s,transform .25s}
+.medal-card.is-opened .card-status {animation:merida-status .35s ease-out}
+.dialog-art.reveal #dialog-image {animation:merida-medal-reveal .55s cubic-bezier(.15,.7,.25,1.2) both}
+.dialog-complete:not([hidden]) {animation:merida-copy .4s ease-out both}
+.finale .signature {font-size:clamp(18px,2.5vw,24px);color:#314c83}
+.finale-inner {position:relative;z-index:1}
+.finale-celebration {position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.celebration-bit {position:absolute;left:var(--x);top:-28px;color:var(--color);font-size:23px;line-height:1;opacity:0;animation:merida-confetti 1.9s var(--delay) ease-in both}
+.celebration-bit:empty {width:8px;height:14px;background:var(--color);border-radius:2px}
+@keyframes merida-award-arrival {from{opacity:0;transform:translateY(-18px) rotate(calc(var(--angle) - 6deg)) scale(.86)}to{opacity:1;transform:translateY(0) rotate(var(--angle)) scale(1)}}
+@keyframes merida-award-float {0%,100%{transform:translateY(0) rotate(var(--angle))}50%{transform:translateY(-9px) rotate(calc(var(--angle) + 2deg))}}
+@keyframes merida-twinkle {0%,100%{opacity:.65;scale:.85}50%{opacity:1;scale:1.12}}
+@keyframes merida-note {from{opacity:0;transform:translateY(10px) rotate(-7deg) scale(.93)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+@keyframes merida-copy {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes merida-status {from{transform:scale(.85)}to{transform:scale(1)}}
+@keyframes merida-medal-reveal {from{opacity:0;transform:scale(.9) rotate(-4deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes merida-confetti {0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:.9}80%{opacity:.8}100%{opacity:0;transform:translate(var(--drift),min(460px,70vh)) rotate(250deg)}}
+@media(max-width:760px){.hero-art .medal-collage{inset:1% 0 19%}.hero-art .hero-medal{width:62%;left:19%}.hero-art .side-left,.hero-art .side-right{width:48%}.gift-note{bottom:6%}}
+@media(prefers-reduced-motion:reduce){.hero-art .hero-award,.hero-copy,.hero-spark,.gift-note,.celebration-bit,.dialog-art.reveal #dialog-image{animation:none!important}.finale-celebration{display:none}}
