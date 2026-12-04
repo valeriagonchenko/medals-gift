@@ -99,6 +99,17 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal10",
+    title: "За заботу",
+    material: "",
+    image: "./assets/medals/medal10.jpg",
+    author: "Таня Казленская",
+    authorFrom: "Тани Казленской",
+    message: "Хочется не только пожелать всего хорошего, но и поблагодарить Вас за заботу и тепло, которое Вы дарите окружающим. Пусть всё хорошее, что Вы делаете для других, обязательно возвращается к Вам в виде радости, любви и счастья!",
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
