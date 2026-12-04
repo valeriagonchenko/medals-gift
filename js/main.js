@@ -62,18 +62,34 @@
     });
     grid.append(frag);
   }
-  // Scale the heading only when its longest word would not fit.
-  const measureContext = document.createElement('canvas').getContext('2d');
+  // Measure the actual rendered width of each whole word; never hyphenate.
   function fitTitle(node, minSize) {
     node.style.fontSize = '';
     const width = node.clientWidth;
-    if (!width || !measureContext) return;
-    const style = getComputedStyle(node);
-    const base = parseFloat(style.fontSize);
-    measureContext.font = `${style.fontStyle} ${style.fontWeight} ${base}px ${style.fontFamily}`;
-    const spacing = parseFloat(style.letterSpacing) || 0;
-    const longest = Math.max(0, ...node.textContent.trim().split(/\s+/).map(word => measureContext.measureText(word).width + Math.max(0,word.length-1)*spacing));
-    if (longest > width - 4) node.style.fontSize = `${Math.max(minSize,Math.floor(base * (width-4)/longest))}px`;
+    const words = node.textContent.trim().split(/\s+/).filter(Boolean);
+    if (!width || !words.length) return;
+    const base = parseFloat(getComputedStyle(node).fontSize);
+    const probe = document.createElement('span');
+    probe.setAttribute('aria-hidden','true');
+    probe.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;display:inline-block;width:max-content;max-width:none;white-space:nowrap;font:inherit;letter-spacing:inherit;';
+    node.append(probe);
+    function longestAt(size) {
+      probe.style.fontSize = size + 'px';
+      let longest = 0;
+      for (const word of words) {
+        probe.textContent = word;
+        longest = Math.max(longest, probe.getBoundingClientRect().width);
+      }
+      return longest;
+    }
+    let size = base;
+    if (longestAt(size) > width - 2) {
+      size = Math.min(base, Math.floor(base * (width - 2) / longestAt(base)));
+      size = Math.max(1, size);
+      while (size > 1 && longestAt(size) > width - 2) size--;
+      node.style.fontSize = size + 'px';
+    }
+    probe.remove();
   }
   function fitTitles() {
     grid.querySelectorAll('.card-title').forEach(node => fitTitle(node,14));
