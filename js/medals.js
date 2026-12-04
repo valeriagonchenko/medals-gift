@@ -154,6 +154,17 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal14",
+    title: "За тонус и поддержку",
+    material: "",
+    image: "./assets/medals/medal14.png",
+    author: "Мария Ракицкая",
+    authorFrom: "Марии Ракицкой",
+    message: "Я поздравляю Вас с этой медалью, потому что вижу Вашу поддержку и тот заряд тонуса, который Вы даете команде. С Вами не страшно брать новые высоты, потому что Вы подставите плечо и зададите верный темп",
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
