@@ -62,19 +62,47 @@
     });
     grid.append(frag);
   }
+  // Scale the heading only when its longest word would not fit.
+  const measureContext = document.createElement('canvas').getContext('2d');
+  function fitTitle(node, minSize) {
+    node.style.fontSize = '';
+    const width = node.clientWidth;
+    if (!width || !measureContext) return;
+    const style = getComputedStyle(node);
+    const base = parseFloat(style.fontSize);
+    measureContext.font = `${style.fontStyle} ${style.fontWeight} ${base}px ${style.fontFamily}`;
+    const spacing = parseFloat(style.letterSpacing) || 0;
+    const longest = Math.max(0, ...node.textContent.trim().split(/\s+/).map(word => measureContext.measureText(word).width + Math.max(0,word.length-1)*spacing));
+    if (longest > width - 4) node.style.fontSize = `${Math.max(minSize,Math.floor(base * (width-4)/longest))}px`;
+  }
+  function fitTitles() {
+    grid.querySelectorAll('.card-title').forEach(node => fitTitle(node,14));
+    if (dialog.open) fitTitle($('dialog-title'),18);
+  }
+  let finaleVisible = false;
+  function syncFinaleButton() {
+    const complete = medals.length > 0 && opened.size === medals.length;
+    $('finale-float').hidden = !complete || dialog.open || resetDialog.open || finaleVisible;
+  }
   function update() {
     const count = opened.size, total = medals.length, complete = total > 0 && count === total;
     $('opened-count').textContent = num(count);
     $('total-count').textContent = num(total);
     $('collection-progress').max = total || 1;
     $('collection-progress').value = count;
-    $('progress-message').textContent = (!persistent ? 'Прогресс хранится только в этом сеансе. ' : '') + (complete ? 'Все наши поздравления открыты!'  : total ? `Ещё ${total-count} медалей ждут Вас.` : 'Коллекция готовится.');
+    $('progress-message').textContent = (!persistent ? 'Прогресс хранится только в этом сеансе. ' : '') + (complete ? 'Все медали открыты! Вас ждёт общее поздравление.'  : total ? `Ещё ${total-count} медалей ждут Вас.` : 'Коллекция готовится.');
     $('catalog-label').textContent = `Ваша коллекция · ${total}`;
     $('next-unread').disabled = !total;
-    $('next-unread').textContent = complete ? 'Ещё немного тёплых слов ↘' : 'Открыть следующую →';
+    $('next-unread').textContent = complete ? 'Общее поздравление команды ↘' : 'Открыть следующую →';
     $('reset-progress').disabled = count === 0;
     $('finale').hidden = !complete;
     $('finale-locked').hidden = complete || !total;
+    $('finale-hint').hidden = complete || !total;
+    $('progress-finale').hidden = !complete;
+    $('dialog-complete').hidden = !complete;
+    document.body.classList.toggle('collection-complete', complete);
+    if (!complete) finaleVisible = false;
+    syncFinaleButton();
     medals.forEach(m => {
       const entry = buttons.get(m.id); if (!entry) return;
       const read = opened.has(m.id);
@@ -111,6 +139,7 @@
     update(); updateNav();
     const art = dialog.querySelector('.dialog-art'); art.classList.toggle('white-medal-art', Boolean(m.whiteBackground)); art.classList.remove('reveal');
     if (!motion.matches) { void art.offsetWidth; art.classList.add('reveal'); }
+    fitTitle($('dialog-title'),18);
     dialog.scrollTop = 0;
     $('dialog-close').focus({preventScroll:true});
   }
@@ -122,20 +151,30 @@
   }
   function onClose(d) { d.addEventListener('click', e => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } }); }
   onClose(dialog); onClose(resetDialog);
-  dialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); if (returnFocus && returnFocus.isConnected) returnFocus.focus({preventScroll:true}); returnFocus = null; });
+  dialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); if (returnFocus && returnFocus.isConnected) returnFocus.focus({preventScroll:true}); returnFocus = null; syncFinaleButton(); });
   $('dialog-close').addEventListener('click', () => dialog.close());
   $('prev-medal').addEventListener('click', () => openMedal(active-1));
   $('next-medal').addEventListener('click', () => openMedal(active+1));
   $('finish-collection').addEventListener('click',goFinale);
+  ['dialog-finale','progress-finale','floating-finale'].forEach(id => $(id).addEventListener('click',goFinale));
   dialog.addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; if (e.key === 'ArrowLeft' && active > 0) {e.preventDefault();openMedal(active-1);} if (e.key === 'ArrowRight' && active < medals.length-1) {e.preventDefault();openMedal(active+1);} });
   $('next-unread').addEventListener('click', () => { const i = medals.findIndex(m => !opened.has(m.id)); if (i >= 0) openMedal(i); else goFinale(); });
-  $('reset-progress').addEventListener('click', () => { resetDialog.showModal(); document.body.classList.add('modal-open'); });
-  resetDialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); if ($('reset-progress').disabled) $('next-unread').focus({preventScroll:true}); else $('reset-progress').focus({preventScroll:true}); });
+  $('reset-progress').addEventListener('click', () => { resetDialog.showModal(); document.body.classList.add('modal-open'); syncFinaleButton(); });
+  resetDialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); if ($('reset-progress').disabled) $('next-unread').focus({preventScroll:true}); else $('reset-progress').focus({preventScroll:true}); syncFinaleButton(); });
   $('cancel-reset').addEventListener('click', () => resetDialog.close());
   $('confirm-reset').addEventListener('click', () => { opened.clear(); save(); update(); resetDialog.close(); });
   $('demo-notice').hidden = !demo;
   $('footer-year').textContent = config.year || new Date().getFullYear();
-  renderCards(); update();
+  renderCards(); update(); fitTitles();
+  window.addEventListener('resize',fitTitles);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitles);
+  if ('IntersectionObserver' in window) {
+    const finaleObserver = new IntersectionObserver(entries => {
+      finaleVisible = entries[0].isIntersecting;
+      syncFinaleButton();
+    },{threshold:0});
+    finaleObserver.observe($('finale'));
+  }
   if ('IntersectionObserver' in window && !motion.matches) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);} }),{threshold:.1});
     grid.querySelectorAll('.medal-card').forEach(card => {card.classList.add('js-reveal');observer.observe(card);card.addEventListener('focus',()=>card.classList.add('visible'));});
