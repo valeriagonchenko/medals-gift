@@ -68,8 +68,8 @@
     $('total-count').textContent = num(total);
     $('collection-progress').max = total || 1;
     $('collection-progress').value = count;
-    $('progress-message').textContent = (!persistent ? 'Прогресс хранится только в этом сеансе. ' : '') + (complete ? 'Все наши поздравления открыты!'  : total ? `Ещё ${total-count} медалей ждут тебя.` : 'Коллекция готовится.');
-    $('catalog-label').textContent = `Твоя коллекция · ${total}`;
+    $('progress-message').textContent = (!persistent ? 'Прогресс хранится только в этом сеансе. ' : '') + (complete ? 'Все наши поздравления открыты!'  : total ? `Ещё ${total-count} медалей ждут Вас.` : 'Коллекция готовится.');
+    $('catalog-label').textContent = `Ваша коллекция · ${total}`;
     $('next-unread').disabled = !total;
     $('next-unread').textContent = complete ? 'Ещё немного тёплых слов ↘' : 'Открыть следующую →';
     $('reset-progress').disabled = count === 0;
