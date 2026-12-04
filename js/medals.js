@@ -121,6 +121,17 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal11",
+    title: "За идеальный темп",
+    material: "",
+    image: "./assets/medals/medal11.png",
+    author: "Оксана Шерабурко",
+    authorFrom: "Оксаны Шерабурко",
+    message: "Ирина, Вы умеете задавать идеальный темп как в спорте, так и в работе.\nЖелаю, чтобы на финише каждого этапа всегда ждали блестящие результаты и заслуженные победы.\n\nНеиссякаемой энергии, крепкого здоровья, лёгких ног на пробежках и вдохновения во всех делах!",
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
