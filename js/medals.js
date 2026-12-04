@@ -252,6 +252,21 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal22",
+    title: "За жизнелюбие",
+    material: "",
+    image: "./assets/medals/medal22.png",
+    author: "Татьяна Кривошей",
+    authorFrom: "Татьяны Кривошей",
+    message: `Ирина, с днём рождения!
+
+Этому миру повезло видеть Вашу красоту во всех возможных проявлениях. И сколько бы мы не перечисляли достоинства и таланты Вашей многогранной личности, суть одна — Вы умеете чувствовать вкус жизни и являетесь ее главным ценителем.
+
+Пусть она отвечает взаимностью, бережет и балует Вас!`,
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
