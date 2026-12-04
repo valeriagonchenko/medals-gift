@@ -299,6 +299,23 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal25",
+    title: "За большое сердце",
+    material: "",
+    image: "./assets/medals/medal25.png",
+    author: "Анастасия Мысливец",
+    authorFrom: "Анастасии Мысливец",
+    message: `Ирина, с днём рождения!
+
+Эта медаль — за Ваше большое сердце, душевную щедрость, чуткость и умение поддерживать окружающих.
+
+Пусть всё тепло, которым Вы делитесь с людьми, возвращается к Вам многократно. Желаю, чтобы рядом всегда были искренние и любящие люди, а каждый день был наполнен счастьем, вдохновением и маленькими чудесами.
+
+Пусть в Вашем сердце всегда будет место для радости, новых мечтаний и любви к жизни!`,
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
