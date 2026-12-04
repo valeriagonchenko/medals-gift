@@ -22,20 +22,16 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true,
   },
-   {
+{
     id: "medal2",
     title: "Королева километров",
     material: "Фиолетовая эмаль · золотая окантовка",
     image: "./assets/medals/medal2.png",
-    author: "Имя Фамилия",
-    authorFrom: "Имени Фамилии",
-    message: `Здесь текст поздравления.
-
-Здесь второй абзац поздравления.
-
-Здесь третий абзац поздравления.`,
+    author: "Екатерина Панкевич",
+    authorFrom: "",
+    message: "Она про Вас: про ум, который всё просчитывает, про характер, который не сбавляет скорость, про красоту, которая не требует доказательств, и про лидерство, которое видно на любой дистанции.\nС Днём Рождения Ирина ❤",
     photo: "",
-    whiteBackground: true,
+    whiteBackground: true
 },
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
