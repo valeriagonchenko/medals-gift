@@ -77,6 +77,17 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal7",
+    title: "За \"Горящий взгляд\" 😍",
+    material: "",
+    image: "./assets/medals/medal7.png",
+    author: "Тани Гракович",
+    authorFrom: "Таня Гракович",
+    message: "Благодарю тебя за этот невероятный огонек в глазах, когда ты говоришь о Мериде, и за твою искреннюю вовлеченность 🤓. Спасибо за четкость 👍 во всем, за что ты берешься, за душевное тепло 🔥, которым ты наполняешь каждый праздник, и за трепетную заботу 🤗 о каждом сотруднике 🥰!\nС днем рождения! 🥳 Пусть все то добро, которое ты даришь людям, возвращается к тебе сторицей с искренней благодарностью и теплом!",
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
