@@ -198,6 +198,17 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal18",
+    title: "За умение красиво отдыхать 😁",
+    material: "",
+    image: "./assets/medals/medal18.png",
+    author: "Галина Иванова",
+    authorFrom: "Галины Ивановой",
+    message: "Поздравляю с днем рождения! От души желаю позитива, творческого настроения, гармонии и любви в семье, благополучия, крепкого здоровья. Пусть все в жизни радует, а родные чаще заходят в дом, балуют заботой и вниманием! Будьте всегда бодрой и улыбчивой, цветите ярко!",
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
