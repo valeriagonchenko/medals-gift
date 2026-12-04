@@ -143,6 +143,17 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal13",
+    title: "За магию видеть прекрасное в деталях",
+    material: "",
+    image: "./assets/medals/medal13.png",
+    author: "Виктория Желток",
+    authorFrom: "Виктории Желток",
+    message: "Ирина, вручаю Вам медаль, за магию видеть прекрасное в деталях. У Вас есть редкий и невероятно ценный дар — замечать красоту там, где другие просто проходят мимо. Для Вас обычный солнечный блик на чашке, случайная улыбка прохожего или запах свежего дождя превращаются в маленькое чудо. Спасибо, что своим взглядом Вы делаешь мир вокруг теплее и учите нас не торопиться и радоваться простому. Пусть жизнь отвечает Вам взаимностью и каждый день подбрасывает сотни поводов для тихого счастья и вдохновения!",
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
