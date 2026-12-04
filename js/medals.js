@@ -220,6 +220,17 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal20",
+    title: " Золото за то, что ничего не упущено",
+    material: "",
+    image: "./assets/medals/medal20.png",
+    author: "Артём Малиновский",
+    authorFrom: "Артёма Малиновского",
+    message: "Честно, я думал, что такие люди бывают только в кино: и всё держит в голове, и о каждом помнит, и при этом улыбается. Оказывается, бывают. Желаю, чтобы в этом году золото тебе доставалось не только за то, что ты заботишься обо всех, но и просто так. И чтобы хотя бы иногда всё шло само, а ты просто отдыхала и радовалась.\n",
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
