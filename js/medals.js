@@ -176,6 +176,17 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal16",
+    title: "За веру в чудо!",
+    material: "",
+    image: "./assets/medals/medal16.png",
+    author: "Оксана Вилиткевич",
+    authorFrom: "Оксаны Вилиткевич",
+    message: "Говорят, чудеса случаются там, где в них верят. Спасибо, что вы не боитесь ставить амбициозные цели, верите в наш потенциал и даете нам крылья.",
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
