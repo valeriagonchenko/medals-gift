@@ -33,6 +33,98 @@
     img.onerror = () => { img.onerror = null; img.src = fallback; };
     img.src = path || fallback;
   }
+
+  // Featured artwork is taken from existing records; no edits to medals.js.
+  // Match by title first, then by the known IDs from the current collection.
+  function featuredMedals() {
+    const selected = new Set();
+    function pick(pattern, id) {
+      const m = medals.find(m => !selected.has(m.id) && pattern.test(m.title)) ||
+        medals.find(m => !selected.has(m.id) && m.id === id) ||
+        medals.find(m => !selected.has(m.id) && m.image);
+      if (m) selected.add(m.id);
+      return m;
+    }
+    const center = pick(/королева\s+километров/i, 'medal2');
+    const left = pick(/заряжать\s+энергией/i, 'medal1');
+    const right = pick(/идеально\s+с\s+первой\s+попытки|эталон\s+безупречности/i, 'medal19');
+    [['hero-center',center],['hero-left',left],['hero-right',right]].forEach(([id,m]) => {
+      if (!m || !m.image) return;
+      const target = $(id);
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        try {
+          // Remove the nearly white connected backdrop at display resolution.
+          // Original files and gallery renders remain untouched.
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 720 / Math.max(img.naturalWidth,img.naturalHeight));
+          canvas.width = Math.max(1,Math.round(img.naturalWidth*scale));
+          canvas.height = Math.max(1,Math.round(img.naturalHeight*scale));
+          const ctx = canvas.getContext('2d',{willReadFrequently:true});
+          if (!ctx) throw new Error('Canvas unavailable');
+          const w=canvas.width,h=canvas.height,n=w*h;
+          ctx.drawImage(img,0,0,w,h);
+          const data=ctx.getImageData(0,0,w,h), p=data.data;
+          const seen=new Uint8Array(n), queue=new Int32Array(n);
+          function pale(i) {
+            const k=i*4, lo=Math.min(p[k],p[k+1],p[k+2]), hi=Math.max(p[k],p[k+1],p[k+2]);
+            return p[k+3]===0 || (lo>=219 && hi-lo<=24);
+          }
+          function flood(seed, exterior) {
+            if(seen[seed] || !pale(seed)) return;
+            let head=0,tail=0,white=0;
+            function add(i){if(!seen[i]&&pale(i)){seen[i]=1;queue[tail++]=i;}}
+            add(seed);
+            while(head<tail){
+              const i=queue[head++],k=i*4,x=i%w;
+              if(Math.min(p[k],p[k+1],p[k+2])>=245) white++;
+              if(x>0)add(i-1);if(x<w-1)add(i+1);if(i>=w)add(i-w);if(i<n-w)add(i+w);
+            }
+            // Large enclosed white spaces (e.g. between a runner's arms/legs)
+            // are cut out as well; tiny specular highlights are retained.
+            if(!exterior && (tail<n*.0025 || white<tail*.65))return;
+            for(let q=0;q<tail;q++){
+              const k=queue[q]*4, lo=Math.min(p[k],p[k+1],p[k+2]);
+              if(lo>=245){p[k+3]=0;continue;}
+              // Preserve a faint neutral shadow rather than a white rectangle.
+              p[k+3]=Math.round(p[k+3]*(245-lo)/145);p[k]=p[k+1]=p[k+2]=40;
+            }
+          }
+          for(let x=0;x<w;x++){flood(x,true);flood((h-1)*w+x,true);}
+          for(let y=0;y<h;y++){flood(y*w,true);flood(y*w+w-1,true);}
+          for(let i=0;i<n;i++) if(!seen[i]&&pale(i)) flood(i,false);
+          ctx.putImageData(data,0,0);
+          target.src=canvas.toDataURL('image/png');
+        } catch (_) {
+          target.classList.add('hero-blend-fallback');
+          target.src=m.image;
+        }
+        target.hidden=false;
+      };
+      img.onerror=()=>{target.hidden=true;};
+      img.src=m.image;
+    });
+  }
+  // Small, finite celebration when the shared greeting enters the viewport.
+  let celebrated=false;
+  function celebrateFinale() {
+    if (celebrated || motion.matches || $('finale').hidden) return;
+    celebrated=true;
+    const layer=element('div','finale-celebration');layer.setAttribute('aria-hidden','true');
+    const colors=['#d71971','#3979f5','#ffd65d','#a1d860','#9576ed'];
+    for(let i=0;i<26;i++){
+      const bit=element('span','celebration-bit',i%3===0?'✦':i%3===1?'✧':'');
+      bit.style.setProperty('--x',(5+(i*37)%91)+'%');
+      bit.style.setProperty('--drift',((i*29)%150-75)+'px');
+      bit.style.setProperty('--delay',(i%8)*.075+'s');
+      bit.style.setProperty('--color',colors[i%colors.length]);
+      layer.append(bit);
+    }
+    $('finale').append(layer);
+    setTimeout(()=>layer.remove(),2800);
+  }
+
   function save() {
     try { localStorage.setItem(storageKey, JSON.stringify([...opened])); persistent = true; }
     catch (_) { persistent = false; }
@@ -106,10 +198,10 @@
     $('total-count').textContent = num(total);
     $('collection-progress').max = total || 1;
     $('collection-progress').value = count;
-    $('progress-message').textContent = (!persistent ? 'Прогресс хранится только в этом сеансе. ' : '') + (complete ? 'Все медали открыты! Вас ждёт общее поздравление.'  : total ? `Ещё ${total-count} медалей ждут Вас.` : 'Коллекция готовится.');
+    $('progress-message').textContent = (!persistent ? 'Прогресс хранится только в этом сеансе. ' : '') + (complete ? 'Все медали открыты! Вас ждёт общее поздравление от команды Мерида.'  : total ? `Ещё ${total-count} медалей ждут Вас.` : 'Коллекция готовится.');
     $('catalog-label').textContent = `Ваша коллекция · ${total}`;
     $('next-unread').disabled = !total;
-    $('next-unread').textContent = complete ? 'Общее поздравление команды ↘' : 'Открыть следующую →';
+    $('next-unread').textContent = complete ? 'Общее поздравление команды Мерида ↘' : 'Открыть следующую →';
     $('reset-progress').disabled = count === 0;
     $('finale').hidden = !complete;
     $('finale-locked').hidden = complete || !total;
@@ -117,7 +209,7 @@
     $('progress-finale').hidden = !complete;
     $('dialog-complete').hidden = !complete;
     document.body.classList.toggle('collection-complete', complete);
-    if (!complete) finaleVisible = false;
+    if (!complete) { finaleVisible = false; celebrated = false; }
     syncFinaleButton();
     medals.forEach(m => {
       const entry = buttons.get(m.id); if (!entry) return;
@@ -164,6 +256,7 @@
     if (dialog.open) { returnFocus = null; dialog.close(); }
     $('finale-title').focus({preventScroll:true});
     $('finale').scrollIntoView({behavior:motion.matches?'auto':'smooth',block:'start'});
+    if (!('IntersectionObserver' in window)) celebrateFinale();
   }
   function onClose(d) { d.addEventListener('click', e => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } }); }
   onClose(dialog); onClose(resetDialog);
@@ -181,12 +274,13 @@
   $('confirm-reset').addEventListener('click', () => { opened.clear(); save(); update(); resetDialog.close(); });
   $('demo-notice').hidden = !demo;
   $('footer-year').textContent = config.year || new Date().getFullYear();
-  renderCards(); update(); fitTitles();
+  featuredMedals(); renderCards(); update(); fitTitles();
   window.addEventListener('resize',fitTitles);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitles);
   if ('IntersectionObserver' in window) {
     const finaleObserver = new IntersectionObserver(entries => {
       finaleVisible = entries[0].isIntersecting;
+      if (finaleVisible) celebrateFinale();
       syncFinaleButton();
     },{threshold:0});
     finaleObserver.observe($('finale'));
