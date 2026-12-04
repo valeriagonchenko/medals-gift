@@ -66,6 +66,17 @@ window.MEDALS = [
     photo: "",
     whiteBackground: true
 },
+   {
+    id: "medal6",
+    title: "За понятный ориентир, а не за размытое «хочу»",
+    material: "",
+    image: "./assets/medals/medal6.png",
+    author: "Анна Шпаковская",
+    authorFrom: "Ани Шпаковской",
+    message: "Пусть Ваш жизненный путь всегда будет успешным и прямым, полным побед и свершений.",
+    photo: "",
+    whiteBackground: true
+},
   { id: 'inspiration', title: 'За умение вдохновлять', material: 'Золото · бордовая лента', image: './assets/medals/inspiration.svg', author: '', message: '', photo: '' },
   { id: 'belief', title: 'За веру в людей', material: 'Бронза · синяя лента', image: './assets/medals/belief.svg', author: '', message: '', photo: '' },
   { id: 'courage', title: 'За смелость быть собой', material: 'Золото · сливовая лента', image: './assets/medals/courage.svg', author: '', message: '', photo: '' },
